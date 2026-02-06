@@ -1,0 +1,23 @@
+package com.senai.olamundo.service;
+
+import com.senai.olamundo.model.Contato;
+import com.senai.olamundo.repository.ContatoRepository;
+import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.List;
+
+@Service
+public class ContatoService {
+
+    private final ContatoRepository contatoRepository;
+
+    public ContatoService(ContatoRepository contatoRepository){
+        this.contatoRepository = contatoRepository;
+    }
+
+    public List<Contato> obterContatos() throws SQLException {
+        return contatoRepository.obterContatos();
+    }
+
+}
