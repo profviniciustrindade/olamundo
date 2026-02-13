@@ -16,6 +16,8 @@ public class Contato {
         this.numero = numero;
     }
 
+    public Contato(){}
+
     public int getId() {
         return id;
     }

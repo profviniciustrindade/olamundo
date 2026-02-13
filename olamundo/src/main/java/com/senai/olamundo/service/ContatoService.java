@@ -20,4 +20,26 @@ public class ContatoService {
         return contatoRepository.obterContatos();
     }
 
+    public Contato salvarContato(Contato contato) throws SQLException{
+        return contatoRepository.cadastrarContato(contato);
+    }
+
+    public Contato atualizarContato(Contato contato, int id) throws SQLException{
+        contato.setId(id);
+        contatoRepository.atualizarContato(contato);
+
+        return contato;
+    }
+
+    public Contato buscarContatoPorId(int id) throws SQLException {
+        return contatoRepository.buscarContatoPorId(id);
+    }
+
+    public void deletarPorId(int id) throws SQLException {
+        if(!contatoRepository.contatoExiste(id)) {
+            throw new RuntimeException("Contato Não existe!");
+        }
+
+        contatoRepository.deletarPorId(id);
+    }
 }
