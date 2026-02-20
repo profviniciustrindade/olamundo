@@ -1,6 +1,8 @@
 package com.senai.olamundo.controller;
 
 import com.senai.olamundo.OlamundoApplication;
+import com.senai.olamundo.dto.ContatoRequisicaoDto;
+import com.senai.olamundo.dto.ContatoRespostaDto;
 import com.senai.olamundo.model.Contato;
 import com.senai.olamundo.service.ContatoService;
 import org.springframework.web.bind.annotation.*;
@@ -29,11 +31,11 @@ public class OlaMundoController {
     }
 
     @PostMapping
-    public Contato postContato(
-        @RequestBody Contato contato
-    ){
+    public ContatoRespostaDto postContato(
+            @RequestBody ContatoRequisicaoDto requisicaoDto
+            ){
         try{
-            return contatoService.salvarContato(contato);
+            return contatoService.salvarContato(requisicaoDto);
         }catch (SQLException e){
             throw new RuntimeException(e.getMessage());
         }
